@@ -1,4 +1,20 @@
 import Link from "next/link";
+import Navigation from "./Navigation";
+
+const navItems = [
+    {
+        label: "Home",
+        href: "/",
+    },
+    {
+        label: "Blog",
+        href: "/blog",
+    },
+    {
+        label: "About",
+        href: "/about",
+    },
+];
 
 const TheHeader = () => {
     return (
@@ -7,11 +23,7 @@ const TheHeader = () => {
                 <Link className="brand" href="/" aria-label="Go to home">
                     AlexandrM
                 </Link>
-                <nav className="site-nav" aria-label="Main navigation">
-                    <Link href="/">Home</Link>
-                    <Link href="/blog">Blog</Link>
-                    <Link href="/about">About</Link>
-                </nav>
+                <Navigation navLinks={navItems} />
             </div>
         </header>
     );
