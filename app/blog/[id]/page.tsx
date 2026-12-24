@@ -1,21 +1,7 @@
-import { getAllPosts } from "@/services/getPosts";
+import { getAllPosts, getPostById, type Post } from "@/services/getPosts";
+import { revalidatePath } from "next/cache";
 import Link from "next/link";
-
-type Post = {
-    id: number;
-    title: string;
-    body: string;
-};
-
-async function getData(id: string) {
-    const response = await fetch(`https://jsonplaceholder.typicode.com/posts/${id}`, {
-        next: {
-            revalidate: 60,
-        },
-    });
-
-    return (await response.json()) as Post;
-}
+import { redirect } from "next/navigation";
 
 type Props = {
     params: Promise<{
@@ -25,10 +11,10 @@ type Props = {
 
 // using ssg
 export async function generateStaticParams() {
-    const posts: any[] = await getAllPosts();
+    const posts = await getAllPosts();
 
     return posts.map((post) => ({
-        slug: post.id.toString(),
+        id: post.id.toString(),
     }));
 }
 
@@ -40,17 +26,36 @@ export async function generateMetadata({ params }: Props) {
     };
 }
 
+async function removePost(id: string) {
+    "use server";
+
+    await fetch(`http://localhost:3300/posts/${id}`, {
+        method: "DELETE",
+        headers: {
+            "Content-Type": "application/json",
+        },
+    });
+
+    revalidatePath("blog");
+    redirect("/blog");
+}
+
 export default async function Post({ params }: Props) {
     const { id } = await params;
-    const post = await getData(id);
+    const post = await getPostById(id);
 
     return (
         <article className="post-article">
             <Link className="back-link" href="/blog">
                 ← Back to all posts
             </Link>
+            <Link href="/blog/new">Add new post</Link>
             <h1>{post.title}</h1>
             <p>{post.body}</p>
+
+            <form action={removePost.bind(null, id)}>
+                <input type="submit" value="delete post" />
+            </form>
         </article>
     );
 }

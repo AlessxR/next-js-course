@@ -1,0 +1,20 @@
+{
+  "posts": [
+    {
+      "id": 1,
+      "title": "Getting Started with Next.js",
+      "body": "An introduction to building web applications with Next.js."
+    },
+    {
+      "id": 2,
+      "title": "Working with JSON Server",
+      "body": "JSON Server provides a simple REST API for local development."
+    },
+    {
+      "title": "Try it!",
+      "body": "Try it!",
+      "userId": 1,
+      "id": 3
+    }
+  ]
+}
