@@ -4,6 +4,7 @@
     "private": true,
     "scripts": {
         "dev": "next dev",
+        "server": "json-server --watch db.json --port 3300",
         "build": "next build",
         "start": "next start",
         "lint": "next lint",
@@ -24,6 +25,7 @@
         "zustand": "^5.1.0"
     },
     "devDependencies": {
+        "json-server": "^0.17.4",
         "prettier": "^3.10.3"
     }
 }
